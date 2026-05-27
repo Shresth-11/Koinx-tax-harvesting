@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0b0f1a;
+  --bg-card: #111827;
+  --bg-card-hover: #161f2e;
+  --bg-blue-card: #0d2140;
+  --border-subtle: rgba(255,255,255,0.06);
+  --border-blue: rgba(59,130,246,0.3);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+  --green: #22c55e;
+  --red: #ef4444;
+  --blue: #3b82f6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ── Custom Checkbox ── */
+.custom-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  border: 2px solid #334155;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+.custom-checkbox:hover { border-color: var(--blue); }
+.custom-checkbox:checked {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.custom-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: 2px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+.custom-checkbox:indeterminate {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.custom-checkbox:indeterminate::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 5px;
+  width: 7px;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+}
+
+/* ── Holdings row ── */
+.holdings-row {
+  transition: background 0.15s ease;
+  cursor: pointer;
+}
+.holdings-row:hover { background: rgba(255,255,255,0.03); }
+.holdings-row.selected { background: rgba(59,130,246,0.07); }
+.holdings-row.selected:hover { background: rgba(59,130,246,0.1); }
+
+/* ── Savings banner shimmer ── */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.savings-amount {
+  background: linear-gradient(90deg, #22c55e, #10b981, #4ade80, #22c55e);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Skeleton ── */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+.skeleton {
+  background: #1e293b;
+  border-radius: 6px;
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+/* ── Sort button ── */
+.sort-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.15s;
+}
+.sort-btn:hover { color: #e2e8f0; }
+.sort-btn.active { color: #3b82f6; }
+
+/* ── Number transition ── */
+.num { transition: color 0.3s ease; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .cards-grid { flex-direction: column !important; }
+}
